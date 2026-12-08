@@ -81,7 +81,7 @@ pub trait Tokenizer {
 		let mut last_is_array = false;
 
 		let mut params = param.iter();
-		for (pos, ch) in value.chars().enumerate() {
+		for (pos, ch) in value.char_indices() {
 			match ch {
 				'[' if !ignore => {
 					if array_nested == 0 {
@@ -179,7 +179,7 @@ pub trait Tokenizer {
 		let mut tuple_nested = 0isize;
 		let mut tuple_item_start = 1;
 		let mut last_is_tuple = false;
-		for (i, ch) in value.chars().enumerate() {
+		for (i, ch) in value.char_indices() {
 			match ch {
 				'(' if !ignore => {
 					if tuple_nested == 0 {
@@ -286,6 +286,16 @@ mod test {
 		assert!(LenientTokenizer::tokenize_array("[1,false\"]", &ParamType::Bool).is_err());
 		assert!(LenientTokenizer::tokenize_array("[1,\"0\",false]", &ParamType::Bool).is_err());
 		assert!(LenientTokenizer::tokenize_array("[1,0]", &ParamType::Bool).is_ok());
+	}
+
+	#[test]
+	fn arrays_and_tuples_keep_unicode_strings_intact() {
+		let expected = vec![Token::String("é".into()), Token::String("漢".into())];
+		assert_eq!(LenientTokenizer::tokenize_array("[é,漢]", &ParamType::String).unwrap(), expected);
+		assert_eq!(
+			LenientTokenizer::tokenize_struct("(é,漢)", &[ParamType::String, ParamType::String]).unwrap(),
+			expected
+		);
 	}
 
 	#[test]

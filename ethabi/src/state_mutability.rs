@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 /// Whether a function modifies or reads blockchain state
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+#[derive(Debug, Copy, Clone, PartialEq, Eq, Default)]
 pub enum StateMutability {
 	/// Specified not to read blockchain state
 	#[cfg_attr(feature = "serde", serde(rename = "pure"))]
@@ -13,16 +13,11 @@ pub enum StateMutability {
 	View,
 	/// Function does not accept Ether - the default
 	#[cfg_attr(feature = "serde", serde(rename = "nonpayable"))]
+	#[default]
 	NonPayable,
 	/// Function accepts Ether
 	#[cfg_attr(feature = "serde", serde(rename = "payable"))]
 	Payable,
-}
-
-impl Default for StateMutability {
-	fn default() -> Self {
-		Self::NonPayable
-	}
 }
 
 #[cfg(all(test, feature = "serde"))]
