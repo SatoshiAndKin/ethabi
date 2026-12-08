@@ -180,7 +180,7 @@ mod tests {
 			topic3: Topic::Any,
 		};
 
-		let topic_str = serde_json::to_string(&topic).unwrap();
+		let topic_str = sonic_rs::to_string(&topic).unwrap();
 		assert_eq!(expected, &topic_str);
 	}
 

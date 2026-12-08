@@ -165,7 +165,7 @@ impl Contract {
 	/// Loads contract from json.
 	#[cfg(feature = "full-serde")]
 	pub fn load<T: io::Read>(reader: T) -> errors::Result<Self> {
-		serde_json::from_reader(reader).map_err(From::from)
+		sonic_rs::from_reader(reader).map_err(From::from)
 	}
 
 	/// Creates constructor call builder.
@@ -267,7 +267,7 @@ mod test {
 	fn empty() {
 		let json = "[]";
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -300,7 +300,7 @@ mod test {
 			]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -348,7 +348,7 @@ mod test {
 			]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -423,7 +423,7 @@ mod test {
 			]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -496,7 +496,7 @@ mod test {
 			]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -564,7 +564,7 @@ mod test {
 			]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -634,7 +634,7 @@ mod test {
             ]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -707,7 +707,7 @@ mod test {
 			]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -751,7 +751,7 @@ mod test {
 			]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -776,7 +776,7 @@ mod test {
 			]
 		"#;
 
-		let deserialized: Contract = serde_json::from_str(json).unwrap();
+		let deserialized: Contract = sonic_rs::from_str(json).unwrap();
 
 		assert_eq!(
 			deserialized,

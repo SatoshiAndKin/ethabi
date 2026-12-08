@@ -135,11 +135,11 @@ mod tests {
 			"indexed": true
 		}"#;
 
-		let deserialized: EventParam = serde_json::from_str(s).unwrap();
+		let deserialized: EventParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(deserialized, EventParam { name: "foo".to_owned(), kind: ParamType::Address, indexed: true });
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -163,7 +163,7 @@ mod tests {
 			]
 		}"#;
 
-		let deserialized: EventParam = serde_json::from_str(s).unwrap();
+		let deserialized: EventParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -174,7 +174,7 @@ mod tests {
 			}
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -218,7 +218,7 @@ mod tests {
 			"type": "tuple"
         }"#;
 
-		let deserialized: EventParam = serde_json::from_str(s).unwrap();
+		let deserialized: EventParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -240,6 +240,6 @@ mod tests {
 			}
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 }

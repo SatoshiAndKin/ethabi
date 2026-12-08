@@ -54,7 +54,7 @@ mod tests {
 			"outputs": []
 		}"#;
 
-		let deserialized: Operation = serde_json::from_str(s).unwrap();
+		let deserialized: Operation = sonic_rs::from_str(s).unwrap();
 
 		#[allow(deprecated)]
 		let function = Function {
@@ -108,7 +108,7 @@ mod tests {
 			"anonymous": false
 		}"#;
 
-		let deserialized: Operation = serde_json::from_str(s).unwrap();
+		let deserialized: Operation = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -149,7 +149,7 @@ mod tests {
 				name
 			);
 
-			let deserialized: Operation = serde_json::from_str(&s).unwrap();
+			let deserialized: Operation = sonic_rs::from_str(&s).unwrap();
 			let function = match &deserialized {
 				Operation::Function(f) => f,
 				_ => panic!("expected function"),
@@ -184,7 +184,7 @@ mod tests {
 				name
 			);
 
-			let deserialized: Operation = serde_json::from_str(&s).unwrap();
+			let deserialized: Operation = sonic_rs::from_str(&s).unwrap();
 			let event = match deserialized {
 				Operation::Event(e) => e,
 				_ => panic!("expected event!"),

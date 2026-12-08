@@ -132,14 +132,14 @@ mod tests {
 			"type": "address"
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
 			TupleParam { name: Some("foo".to_owned()), kind: ParamType::Address, internal_type: None }
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -150,7 +150,7 @@ mod tests {
 			"type": "address"
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -161,7 +161,7 @@ mod tests {
 			}
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -170,11 +170,11 @@ mod tests {
 			"type": "address"
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(deserialized, TupleParam { name: None, kind: ParamType::Address, internal_type: None });
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -196,7 +196,7 @@ mod tests {
 			]
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -207,7 +207,7 @@ mod tests {
 			}
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -232,7 +232,7 @@ mod tests {
 			]
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -263,7 +263,7 @@ mod tests {
 			]
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -278,7 +278,7 @@ mod tests {
 			}
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -295,7 +295,7 @@ mod tests {
 			]
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 		assert_eq!(
 			deserialized,
 			TupleParam {
@@ -308,7 +308,7 @@ mod tests {
 			}
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -328,7 +328,7 @@ mod tests {
 			]
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -342,7 +342,7 @@ mod tests {
 			}
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 
 	#[test]
@@ -369,7 +369,7 @@ mod tests {
 			]
 		}"#;
 
-		let deserialized: TupleParam = serde_json::from_str(s).unwrap();
+		let deserialized: TupleParam = sonic_rs::from_str(s).unwrap();
 
 		assert_eq!(
 			deserialized,
@@ -383,6 +383,6 @@ mod tests {
 			}
 		);
 
-		assert_json_eq(s, serde_json::to_string(&deserialized).unwrap().as_str());
+		assert_json_eq(s, sonic_rs::to_string(&deserialized).unwrap().as_str());
 	}
 }
