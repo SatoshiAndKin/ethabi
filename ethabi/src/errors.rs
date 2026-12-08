@@ -30,7 +30,7 @@ pub enum Error {
 	/// Serialization error.
 	#[cfg(feature = "full-serde")]
 	#[error("Serialization error: {0}")]
-	SerdeJson(#[from] serde_json::Error),
+	SerdeJson(#[from] sonic_rs::Error),
 	/// Integer parsing error.
 	#[cfg(feature = "serde")]
 	#[cfg_attr(feature = "std", error("Integer parsing error: {0}"))]
